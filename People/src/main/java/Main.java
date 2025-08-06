@@ -1,0 +1,31 @@
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Person mom = new PersonBuilder()
+                    .setName("Анна")
+                    .setSurname("Вольф")
+                    .setAge(31)
+                    .setAddress("Сидней")
+                    .build();
+
+            Person son = mom.newChildBuilder()
+                    .setName("Антошка")
+                    .build();
+
+            System.out.println("У " + mom + " есть сын, " + son);
+
+            son.happyBirthday();
+            System.out.println("Сын празднует день рождения! Теперь ему " + son.getAge().getAsInt());
+
+            new PersonBuilder().build();
+        } catch (IllegalStateException e) {
+            System.out.println("Ошибка создания человека: " + e.getMessage());
+        }
+
+        try {
+            new PersonBuilder().setAge(-100).build();
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка в данных: " + e.getMessage());
+        }
+    }
+}
